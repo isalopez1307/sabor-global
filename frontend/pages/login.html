@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Sabor Global</title>
+
+  <link rel="icon" href="../assets/favicon/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+
+  <script src="../assets/js/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/auth.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-izquierda">
+    <a href="index.html" class="logo">
+      <img src="../assets/img/logo-sabor-global.png" alt="Logo" class="logo-img">
+      <span class="logo-text">Sabor Global</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#buscador">Explora recetas</a></li>
+      <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-acciones">
+    <a href="perfil.html" class="btn-header btn-header-secundario">Mi perfil</a>
+    <a href="login.html" class="btn-header btn-header-primario" id="header-login-link">Iniciar sesión</a>
+  </div>
+</header>
+
+<main class="seccion seccion-login">
+  <div class="form-container">
+
+    <h2>Iniciar sesión</h2>
+
+    <form id="login-form">
+      <div class="form-item">
+        <label for="correo-usuario">Correo electrónico</label>
+        <input
+          type="email"
+          id="correo-usuario"
+          placeholder="admin@sabor.com"
+          required
+        >
+      </div>
+
+      <div class="form-item">
+        <label for="password-usuario">Contraseña</label>
+        <input
+          type="password"
+          id="password-usuario"
+          placeholder="Introduce tu contraseña"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn-primario">
+        Iniciar sesión
+      </button>
+
+      <p id="auth-estado" class="mensaje-estado"></p>
+    </form>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>2025 · Sabor Global · Proyecto web interactivo</p>
+</footer>
+
+</body>
+</html>

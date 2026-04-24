@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sabor Global | Recetas del mundo por ingrediente</title>
+
+  <meta name="description" content="Sabor Global, explora recetas del mundo filtrando por el ingrediente que ya tienes en casa.">
+  <meta name="keywords" content="recetas, cocina, internacional, ingredientes, Sabor Global">
+
+  <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+
+  <!-- JS -->
+  <script src="../assets/js/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/auth.js" defer></script>
+  <script src="../assets/js/recetas.js" defer></script>
+
+  <style>
+    #map { 
+      height: 500px !important;
+      width: 100% !important;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-izquierda">
+    <a href="index.html" class="logo">
+      <img src="../assets/img/logo-sabor-global.png" alt="Logo" class="logo-img">
+      <span class="logo-text">Sabor Global</span>
+    </a>
+  </div>
+
+  <div class="header-derecha">
+    <nav class="nav">
+      <ul>
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#buscador">Explora recetas</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-acciones">
+      <a href="perfil.html" class="btn-header btn-header-secundario">Mi perfil</a>
+      <a href="login.html" class="btn-header btn-header-primario" id="header-login-link">Iniciar sesión</a>
+    </div>
+  </div>
+
+  <button class="nav-toggle" aria-label="Abrir menú">☰</button>
+</header>
+
+<section id="hero" class="seccion seccion-hero">
+  <div class="hero-texto">
+    <span class="hero-badge">Recetas internacionales desde tu cocina</span>
+    <h1>Convierte lo que tienes en casa en un viaje por el mundo</h1>
+    <p>
+      En <strong>Sabor Global</strong> no empiezas por la receta, empiezas por el ingrediente.
+      Escribe un alimento que tengas en tu nevera y descubre platos de diferentes países, con imágenes, pasos detallados e ingredientes para cocinar sin complicarte.
+    </p>
+    <a href="#buscador" class="btn-cta">Empezar a buscar</a>
+  </div>
+
+  <div class="hero-imagen">
+    <img src="../assets/img/hero-mundo.jpg" alt="Mapa del mundo con platos de comida">
+  </div>
+</section>
+
+<section id="buscador" class="seccion seccion-buscador">
+  <h2>Busca recetas por el ingrediente que ya tienes</h2>
+  <p>
+    Escribe un ingrediente y descubre recetas internacionales que puedes preparar con él.
+  </p>
+
+  <form id="form-busqueda" class="form-busqueda" method="post">
+    <div class="form-item form-item-grande">
+      <label for="ingrediente">Ingrediente principal</label>
+      <input
+        type="text"
+        id="ingrediente"
+        name="ingrediente"
+        placeholder="Ejemplo: pollo, arroz, tomate..."
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="form-item botones">
+      <button type="submit" class="btn-primario btn-busqueda">Buscar recetas</button>
+      <button type="button" id="limpiar-btn" class="btn-secundario btn-busqueda">Limpiar</button>
+    </div>
+  </form>
+
+  <div id="mensaje-estado" class="mensaje-estado">
+    Escribe un ingrediente y pulsa en buscar para ver recetas.
+  </div>
+
+  <div class="resultados-container">
+    <ul id="lista-recetas" class="lista-recetas"></ul>
+  </div>
+</section>
+
+<section id="mapa-recetas" class="seccion">
+  <h2>Mapa de países presentes en Sabor Global</h2>
+  <p>Explora todos los países de donde vienen nuestras recetas</p>
+  <div id="map"></div>
+</section>
+
+<section id="faq" class="seccion seccion-faq">
+  <h2>Preguntas frecuentes</h2>
+
+  <div class="faq-item">
+    <button class="faq-pregunta">¿De dónde sacamos las recetas?</button>
+    <div class="faq-respuesta">
+      <p>
+        Las recetas son una selección de platos típicos de diferentes países, para mostrar la diversidad culinaria global.
+        Ahora se cargan desde la API conectada a PostgreSQL.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-pregunta">¿Qué ingredientes suelen ser los más buscados?</button>
+    <div class="faq-respuesta">
+      <p>
+        Los ingredientes más comunes en las búsquedas son pollo, arroz, tomate y cebolla.
+        Sin embargo, el buscador está diseñado para aceptar cualquier ingrediente que el usuario desee.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-pregunta">¿Qué pasa si escribo varios ingredientes?</button>
+    <div class="faq-respuesta">
+      <p>
+        El buscador detecta texto dentro de los ingredientes de cada receta.
+        Se recomienda usar una sola palabra para obtener mejores resultados.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-pregunta">¿Es una web real o de ejemplo?</button>
+    <div class="faq-respuesta">
+      <p>
+        Es una maqueta funcional conectada a una API REST con base de datos.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="suscripcion" class="seccion seccion-suscripcion">
+  <h2>Suscríbete para recibir nuevas recetas</h2>
+  <p>Déjanos tu correo y te avisaremos cuando publiquemos recetas nuevas del mundo.</p>
+
+  <form id="form-suscripcion" class="form-suscripcion">
+    <label for="email">Correo electrónico:</label>
+    <input type="email" id="email" name="email" placeholder="tuemail@ejemplo.com" required>
+    <button type="submit" id="btn-suscribir">Suscribirme</button>
+  </form>
+
+  <p id="mensaje-suscripcion" class="mensaje-suscripcion"></p>
+</section>
+
+<footer class="footer">
+  <p>2025 · Sabor Global · Proyecto web interactivo creado por Paula Sánchez y Carla Moreno</p>
+</footer>
+
+</body>
+</html>

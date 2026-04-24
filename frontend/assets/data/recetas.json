@@ -1,0 +1,630 @@
+[
+    {
+        "id": 1,
+        "nombre": "Pad Thai de gambas",
+        "pais": "Tailandia",
+        "tiempo": "30 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["gambas", "fideos de arroz", "huevo", "cacahuetes", "brotes de soja", "huevo", "salsa de pescado", "lima"],
+        "pasos": [
+            "Cocer los fideos de arroz según las instrucciones del paquete.",
+            "Saltear las gambas en una sartén con un poco de aceite hasta que estén rosadas.",
+            "Añadir el huevo batido y cocinar hasta que esté cuajado.",
+            "Incorporar los fideos cocidos, los brotes de soja y la salsa de pescado.",
+            "Mezclar bien y servir con cacahuetes picados y un chorrito de lima."
+        ],
+        "imagen": "imagenes/pad-thai.jpg"
+    },
+ {
+        "id": 2,
+        "nombre": "Shakshuka",
+        "pais": "Israel / Marruecos",
+        "tiempo": "23  minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["tomate", "cebolla", "pimiento", "huevo", "ajo", "comino"],
+        "pasos": [
+            "Saltear la cebolla, el pimiento y el ajo en una sartén hasta que estén tiernos.",
+            "Añadir los tomates picados y las especias, cocinar a fuego lento hasta que la salsa espese.",
+            "Hacer huecos en la salsa y romper los huevos en ellos.",
+            "Cocinar a fuego lento hasta que los huevos estén cocidos a tu gusto.",
+            "Servir con pan para mojar."
+            
+        ],
+        "imagen": "imagenes/shakshuka.jpg"
+    },
+    {
+        "id": 3,
+        "nombre": "Tacos al pastor",
+        "pais": "México",
+        "tiempo": "40 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["cerdo", "piña", "achiote", "tortillas", "cebolla", "cilantro"],
+        "pasos": [
+            "Marinar el cerdo con achiote y especias durante al menos 2 horas.",
+            "Cocinar el cerdo en una sartén hasta que esté bien dorado.",
+            "Calentar las tortillas y rellenarlas con el cerdo, piña, cebolla y cilantro.",
+            "Servir con salsa al gusto."
+        ],
+        "imagen": "imagenes/tacos-al-pastor.jpg"
+    },
+    {
+        "id": 4,
+        "nombre": "Curry de garbanzos",
+        "pais": "India",
+        "tiempo": "35 minutos ",
+        "dificultad": "Fácil",
+        "ingredientes": ["garbanzos", "tomate", "cebolla", "leche de coco", "curry", "jengibre", "hierbas provenzales"],
+        "pasos": [ 
+            "Poner en remojo en agua caliente los garbanzos para que se queden luego blanditos.",
+            "Empezar a cortar las verduras todas más o menos iguales.",
+            "Hacer el sofrito, poner a cocinarse y freirse la cebolla con el tomate y las especias.",
+            "Poner los garbanzos en una olla para que se cocinen ",
+            "Mezclar todo bien en la olla con los garbanzos ya sin el agua",
+            "Servir al gusto"
+        ],
+        "imagen": "imagenes/curry-garbanzos.jpg"
+    },
+     {
+        "id": 5,
+        "nombre": "Pasta al pomodoro",
+        "pais": "Italia",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["pasta", "tomate frito", "ajo", "albahaca", "cebolla", "parmesano"],
+        "pasos": [
+            "Cocer la pasta según las instrucciones del paquete.",
+            "Preparar la salsa sofriendo ajo y cebolla, luego añadir el tomate frito y cocinar a fuego lento.",
+            "Mezclar la pasta cocida con la salsa.",
+            "Servir con albahaca fresca y queso parmesano rallado."
+        ],
+        "imagen": "imagenes/pasta-pomodoro.jpg"
+    },
+    {
+        "id": 6,
+        "nombre": "Tortilla de patatas",
+        "pais": "España",
+        "tiempo": "30 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["patata","huevo", "cebolla", "aceite", "sal"],
+        "pasos": [
+            "Pelar y cortar las patatas en rodajas finas.",
+            "Freír las patatas y la cebolla en abundante aceite hasta que estén tiernas.",
+            "Batir los huevos en un bol y añadir las patatas y cebolla escurridas.",
+            "Verter la mezcla en una sartén y cocinar a fuego medio hasta que esté cuajada por ambos lados.",
+            "Servir caliente o fría."
+        ],
+        "imagen": "imagenes/tortilla-patatas.jpg"
+    },
+    {
+        "id": 7,
+        "nombre": "Ramen de pollo",
+        "pais": "Japón",
+        "tiempo": "45 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["pollo", "ramen", "huevo", "caldo", "soja", "setas", "cebolla verde"],
+        "pasos": [
+            "Cocer el pollo en caldo hasta que esté tierno, luego desmenuzarlo.",
+            "Cocer los fideos ramen según las instrucciones del paquete.",
+            "Preparar el caldo con soja y añadir las setas.",
+            "Servir los fideos en un bol, añadir el caldo caliente, el pollo desmenuzado y el huevo cocido partido por la mitad.",
+            "Decorar con cebolla verde picada."
+        ],
+        "imagen": "imagenes/ramen-pollo.jpg"
+    },
+    {
+        "id": 8,
+        "nombre": "Ceviche peruano",
+        "pais": "Perú",
+        "tiempo": "20 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["pescado blanco", "lima", "cebolla morada", "cilantro", "ají", "maíz"],
+        "pasos": [
+            "Cortar el pescado en trozos pequeños y marinarlo en jugo de lima durante 15 minutos.",
+            "Añadir la cebolla morada picada, el cilantro y el ají picado al pescado marinado.",
+            "Mezclar bien y ajustar de sal.",
+            "Servir con maíz cocido y rodajas de camote."
+        ],
+        "imagen": "imagenes/ceviche.jpg"
+    },
+    {
+        "id": 9,
+        "nombre": "Falafel",
+        "pais": "Líbano",
+        "tiempo": "30 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["garbanzos", "cebolla", "perejil", "comino", "harina", "aceite para freír"],
+        "pasos": [
+            "Remojar los garbanzos en agua durante al menos 8 horas.",
+            "Triturar los garbanzos junto con la cebolla, el perejil y las especias hasta obtener una masa homogénea.",
+            "Formar pequeñas bolas con la masa y pasarlas por harina.",
+            "Freír las bolas en aceite caliente hasta que estén doradas y crujientes.",
+            "Servir con salsa de yogur o tahini."
+        ],
+        "imagen": "imagenes/falafel.jpg"
+    },
+    {
+        "id": 10,
+        "nombre": "Hamburguesa clásica",
+        "pais": "Estados Unidos",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["carne picada", "pan de hamburguesa", "lechuga", "tomate", "queso cheddar", "ketchup", "mostaza"],
+        "pasos": [
+            "Formar las hamburguesas con la carne picada y sazonar con sal y pimienta.",
+            "Cocinar las hamburguesas en una sartén o parrilla hasta el punto deseado.",
+            "Tostar ligeramente los panes de hamburguesa.",
+            "Montar la hamburguesa colocando la lechuga, tomate, queso cheddar y la carne en el pan.",
+            "Añadir ketchup y mostaza al gusto y servir."
+        ],
+        "imagen": "imagenes/hamburguesa.jpg"
+    },
+     {
+        "id": 11,
+        "nombre": "Sushi maki",
+        "pais": "Japón",
+        "tiempo": "35 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["arroz para sushi", "alga nori", "pescado crudo", "pepino", "aguacate", "salsa de soja", "salmón ahumado", "queso crema"],
+        "pasos": [
+            "Cocer el arroz para sushi y dejar enfriar.",
+            "Colocar una hoja de alga nori sobre una esterilla de bambú.",
+            "Extender una capa fina de arroz sobre el alga, dejando un borde libre en la parte superior.",
+            "Colocar tiras de pescado crudo, pepino y aguacate en el centro del arroz.",
+            "Enrollar firmemente utilizando la esterilla, luego cortar en piezas iguales.",
+            "Servir con salsa de soja."
+        ],
+        "imagen": "imagenes/sushi.jpg"
+    },
+     {
+        "id": 12,
+        "nombre": "Paella de marisco",
+        "pais": "España",
+        "tiempo": "50 minutos",
+        "dificultad": "Alta",
+        "ingredientes": ["arroz", "caldo de pescado", "gambas", "mejillones", "calamares", "pimiento rojo", "azafrán"],
+        "pasos": [
+            "Sofreír el pimiento rojo picado en una paellera con aceite de oliva.",
+            "Añadir los calamares cortados en anillas y cocinar durante unos minutos.",
+            "Incorporar el arroz y mezclar bien con el sofrito.",
+            "Agregar el caldo de pescado caliente y el azafrán, cocinar a fuego medio.",
+            "Cuando el arroz esté casi cocido, añadir las gambas y los mejillones.",
+            "Cocinar hasta que el arroz esté en su punto y los mariscos estén abiertos.",
+            "Dejar reposar unos minutos antes de servir."
+        ],
+        "imagen": "imagenes/paella.jpg"
+    },
+     {
+        "id": 13,
+        "nombre": "Kebab turco",
+        "pais": "Turquía",
+        "tiempo": "35 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["carne de cordero", "yogur", "pan pita", "lechuga", "tomate", "cebolla", "especias"],
+        "pasos": [
+            "Marinar la carne de cordero con yogur y especias durante al menos 1 hora.",
+            "Cocinar la carne en una sartén o parrilla hasta que esté bien dorada.",
+            "Calentar el pan pita y rellenarlo con la carne, lechuga, tomate y cebolla.",
+            "Servir con salsa de yogur o tahini."
+        ],
+        "imagen": "imagenes/kebab.jpg"
+    },
+         {
+        "id": 14,
+        "nombre": "Arepas venezolanas",
+        "pais": "Venezuela",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["harina de maíz", "agua", "sal", "queso", "pollo desmechado"],
+        "pasos": [
+            "Mezclar la harina de maíz con agua y sal hasta obtener una masa suave.",
+            "Formar bolas con la masa y aplanarlas para darles forma de arepas.",
+            "Cocinar las arepas en una sartén o parrilla hasta que estén doradas por ambos lados.",
+            "Abrir las arepas por la mitad y rellenarlas con queso y pollo desmechado.",
+            "Servir calientes."
+        ],
+        "imagen": "imagenes/arepas.jpg"
+    },
+   {
+        "id": 15,
+        "nombre": "Risotto de setas",
+        "pais": "Italia",
+        "tiempo": "35 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["arroz arborio", "setas", "caldo de verduras", "cebolla", "vino blanco", "parmesano"],
+        "pasos": [
+            "Saltear la cebolla picada en una sartén con un poco de aceite hasta que esté transparente.",
+            "Añadir las setas cortadas y cocinar hasta que estén tiernas.",
+            "Incorporar el arroz arborio y tostarlo ligeramente.",
+            "Agregar el vino blanco y dejar que se evapore.",
+            "Añadir el caldo de verduras caliente poco a poco, removiendo constantemente hasta que el arroz esté cocido.",
+            "Incorporar el queso parmesano rallado y mezclar bien antes de servir."
+        ],
+        "imagen": "imagenes/risotto.jpg"
+    },
+    {   
+        "id": 16,
+        "nombre": "Bibimbap",
+        "pais": "Corea del Sur",
+        "tiempo": "40 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["fideos de arroz", "carne de ternera", "espinacas", "soja", "brotes de soja", "caldo", "salsa gochujang"],
+        "pasos": [
+            "Cocer los fideos de arroz y reservar.",
+            "Saltear la carne de ternera con salsa de soja y azúcar hasta que esté cocida.",
+            "Cocinar las verduras por separado: espinacas, zanahoria rallada y brotes de soja.",
+            "Montar el bibimbap colocando el arroz en un bol, luego las verduras y la carne encima.",
+            "Freír un huevo y colocarlo sobre el bibimbap, servir con salsa gochujang al gusto."
+        ],
+        "imagen": "imagenes/pho.jpg"
+        
+    },
+    { 
+        
+        "id": 17,
+        "nombre": "Sopa pho",
+        "pais": "Vietnam",
+        "tiempo": "50 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["fideos de arroz", "carne de ternera", "espinacas", "soja", "brotes de soja", "caldo", "salsa gochujang"],
+        "pasos": [
+            "Preparar un caldo aromático con huesos de ternera, jengibre, canela y anís estrellado.",
+            "Cocer los fideos de arroz según las instrucciones del paquete.",
+            "Cortar la carne de ternera en láminas finas.",
+            "Montar la sopa colocando los fideos en un bol, añadir la carne cruda y verter el caldo caliente por encima para cocinarla.",
+            "Agregar brotes de soja, hierbas frescas y rodajas de chile al gusto."
+        ],
+        "imagen": "imagenes/pho.jpg"
+
+    },
+    { 
+        
+        "id": 18,
+        "nombre": "Chili con carne",
+        "pais": "México/Estados Unidos",
+        "tiempo": "45 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["carne picada", "frijoles", "tomate", "pimiento", "cebolla", "chile en polvo", "maíz"],
+        "pasos": [
+            "Saltear la cebolla y el pimiento picados en una sartén hasta que estén tiernos.",
+            "Añadir la carne picada y cocinar hasta que esté dorada.",
+            "Incorporar los tomates picados, frijoles cocidos y maíz.",
+            "Agregar chile en polvo y otras especias al gusto.",
+            "Cocinar a fuego lento durante 20 minutos para que los sabores se mezclen bien.",
+            "Servir caliente con arroz o tortillas."
+        ],
+        "imagen": "imagenes/chili.jpg"
+
+    },
+    { 
+        
+        "id": 19,
+        "nombre": "Goulash húngaro",
+        "pais": "Hungría",
+        "tiempo": "60 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["carne de res", "cebolla", "pimentón", "patatas", "zanahorias", "caldo de carne", "crema agria"],
+        "pasos": [
+            "Cortar la carne de res en trozos y dorarla en una olla grande.",
+            "Añadir la cebolla picada y cocinar hasta que esté transparente.",
+            "Incorporar el pimentón y mezclar bien.",
+            "Agregar las patatas y zanahorias cortadas en trozos, junto con el caldo de carne.",
+            "Cocinar a fuego lento durante 45 minutos o hasta que la carne esté tierna.",
+            "Servir caliente con una cucharada de crema agria por encima."
+        ],
+        "imagen": "imagenes/goulash.jpg"
+
+    },
+    { 
+            
+            "id": 20,
+            "nombre": "Baklava",
+           "pais": "Turquía/Grecia",
+            "tiempo": "50 minutos",
+            "dificultad": "Alta",
+            "ingredientes": ["masa filo", "nueces", "miel", "canela", "azúcar", "agua de rosas"],
+            "pasos": [
+                "Precalentar el horno a 180°C.",
+                "Mezclar las nueces picadas con canela y azúcar.",
+                "Colocar una hoja de masa filo en un molde para hornear y pincelar con mantequilla derretida. Repetir este paso hasta tener varias capas.",
+                "Distribuir una capa de la mezcla de nueces sobre la masa filo.",
+                "Cubrir con más capas de masa filo, pincelando cada una con mantequilla.",
+                "Cortar el baklava en porciones antes de hornear.",
+                "Hornear durante 30-40 minutos o hasta que esté dorado y crujiente.",
+                "Mientras se hornea, preparar un almíbar con miel, agua y agua de rosas.",
+                "Verter el almíbar caliente sobre el baklava recién salido del horno.",
+                "Dejar enfriar antes de servir."
+            ],
+            "imagen": "imagenes/baklava.jpg"
+    
+    },
+    { 
+        
+        "id": 21,
+        "nombre": "Tiramisú",
+        "pais": "Italia",
+        "tiempo": "25 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["bizcochos de soletilla", "café", "mascarpone", "huevo", "azúcar", "cacao en polvo"],
+        "pasos": [
+            "Preparar café fuerte y dejar enfriar.",
+            "Batir las yemas de huevo con azúcar hasta obtener una mezcla cremosa.",
+            "Incorporar el queso mascarpone a la mezcla de yemas.",
+            "Montar las claras de huevo a punto de nieve e incorporarlas suavemente a la mezcla anterior.",
+            "Sumergir los bizcochos de soletilla en el café y colocarlos en el fondo de un molde.",
+            "Cubrir con una capa de la mezcla de mascarpone.",
+            "Repetir las capas hasta terminar con una capa de mascarpone.",
+            "Espolvorear cacao en polvo por encima.",
+            "Refrigerar durante al menos 4 horas antes de servir."
+        ],
+        "imagen": "imagenes/tiramisu.jpg"
+
+    },
+      { 
+        
+        "id": 22,
+        "nombre": "Créme brûlée",
+        "pais": "Francia",
+        "tiempo": "45 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["nata", "yema de huevo", "azúcar", "vainilla", "azúcar para caramelizar"],
+        "pasos": [
+            "Precalentar el horno a 150°C.",
+            "Calentar la nata con la vainilla hasta que esté a punto de hervir.",
+            "Batir las yemas de huevo con azúcar hasta obtener una mezcla suave.",
+            "Verter la nata caliente sobre las yemas, mezclando constantemente.",
+            "Colar la mezcla y verterla en moldes individuales para crème brûlée.",
+            "Colocar los moldes en una bandeja para horno con agua caliente (baño maría) y hornear durante 30-35 minutos.",
+            "Dejar enfriar y luego refrigerar durante al menos 2 horas.",
+            "Antes de servir, espolvorear azúcar por encima y caramelizar con un soplete o bajo el grill del horno."
+        ],
+        "imagen": "imagenes/creme-brulee.jpg"
+
+    },
+      { 
+        
+        "id": 23,
+        "nombre": "Cheesecake de Nueva York",
+        "pais": "Estados Unidos",
+        "tiempo": "60 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["queso crema", "galletas digestive", "mantequilla", "azúcar", "huevo", "vainilla"],
+        "pasos": [
+            "Precalentar el horno a 160°C.",
+            "Triturar las galletas digestive y mezclar con mantequilla derretida para formar la base.",
+            "Presionar la mezcla de galletas en el fondo de un molde desmontable.",
+            "Batir el queso crema con azúcar hasta obtener una mezcla suave.",
+            "Añadir los huevos uno a uno, luego la vainilla y mezclar bien.",
+            "Verter la mezcla sobre la base de galletas en el molde.",
+            "Hornear durante 50-60 minutos o hasta que el centro esté casi cuajado.",
+            "Dejar enfriar y luego refrigerar durante al menos 4 horas antes de servir."
+        ],
+        "imagen": "imagenes/cheesecake.jpg"
+
+    },
+   { 
+        
+        "id": 24,
+        "nombre": "Mochi dulce",
+        "pais": "Japón",
+        "tiempo": "25 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["harina de arroz glutinoso", "azúcar", "agua", "pasta de frijol rojo"],
+        "pasos": [
+            "Mezclar la harina de arroz glutinoso con azúcar y agua hasta obtener una masa suave.",
+            "Cocinar la masa al vapor durante 20 minutos, removiendo ocasionalmente.",
+            "Dejar enfriar la masa y luego dividirla en porciones pequeñas.",
+            "Aplanar cada porción y colocar una cucharada de pasta de frijol rojo en el centro.",
+            "Cerrar la masa alrededor del relleno y formar bolas.",
+            "Espolvorear con almidón de maíz para evitar que se peguen."
+        ],
+        "imagen": "imagenes/mochi.jpg"
+
+    },
+      { 
+        
+        "id": 25,
+        "nombre": "Churros con chocolate",
+        "pais": "España",
+        "tiempo": "20 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["harina", "agua", "azúcar", "aceite para freír", "chocolate"],
+        "pasos": [
+            "Calentar agua con azúcar y una pizca de sal hasta que hierva.",
+            "Añadir la harina de golpe y remover hasta formar una masa homogénea.",
+            "Dejar enfriar un poco la masa y luego colocarla en una manga pastelera con boquilla de estrella.",
+            "Calentar aceite en una sartén y formar los churros directamente en el aceite caliente.",
+            "Freír hasta que estén dorados y crujientes, luego escurrir sobre papel absorbente.",
+            "Derretir el chocolate y servir los churros calientes acompañados del chocolate para mojar."
+        ],
+        "imagen": "imagenes/churros.jpg"
+
+    },
+      { 
+        
+        "id": 26,
+        "nombre": "Pastel tres leches",
+        "pais": "Mexico",
+        "tiempo": "50 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["harina", "huevo", "azúcar", "leche condensada", "leche evaporada", "nata para montar"],
+        "pasos": [
+            "Precalentar el horno a 180°C.",
+            "Batir los huevos con azúcar hasta obtener una mezcla esponjosa.",
+            "Incorporar la harina tamizada y mezclar suavemente.",
+            "Verter la mezcla en un molde engrasado y hornear durante 25-30 minutos.",
+            "Dejar enfriar el bizcocho y luego pincharlo con un tenedor.",
+            "Mezclar las tres leches (leche condensada, leche evaporada y nata) y verter sobre el bizcocho para que lo absorba.",
+            "Refrigerar durante al menos 2 horas antes de servir."
+        ],
+        "imagen": "imagenes/tres-leches.jpg"
+
+    },
+      { 
+        
+        "id": 27,
+        "nombre": "Brownie de chocolate",
+        "pais": "Estados Unidos",
+        "tiempo": "30 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["chocolate", "mantequilla", "azúcar", "huevo", "harina", "nueces"],
+        "pasos": [
+            "Precalentar el horno a 180°C.",
+            "Derretir el chocolate junto con la mantequilla.",
+            "Batir los huevos con el azúcar hasta obtener una mezcla esponjosa.",
+            "Incorporar el chocolate derretido a la mezcla de huevos.",
+            "Añadir la harina tamizada y mezclar suavemente.",
+            "Incorporar las nueces picadas si se desea.",
+            "Verter la mezcla en un molde engrasado y hornear durante 20-25 minutos.",
+            "Dejar enfriar antes de cortar en porciones y servir."
+        ],
+        "imagen": "imagenes/brownie.jpg"
+
+    },
+    { 
+        
+        "id": 28,
+        "nombre": "Pavlova",
+        "pais": "Australia/Nueva Zelanda",
+        "tiempo": "60 minutos",
+        "dificultad": "Alta",
+        "ingredientes": ["huevo", "azúcar", "vinagre", "maicena", "nata para montar", "frutas frescas"],
+        "pasos": [
+            "Precalentar el horno a 120°C.",
+            "Batir las claras de huevo a punto de nieve, añadiendo el azúcar poco a poco hasta obtener un merengue firme.",
+            "Incorporar el vinagre y la maicena suavemente.",
+            "Formar un círculo con el merengue en una bandeja de horno forrada con papel de hornear.",
+            "Hornear durante 1 hora y luego apagar el horno, dejando el merengue dentro para que se enfríe completamente.",
+            "Montar la nata y cubrir el merengue con ella.",
+            "Decorar con frutas frescas al gusto antes de servir."
+        ],
+        "imagen": "imagenes/pavlova.jpg"
+
+    },
+      { 
+        
+        "id": 29,
+        "nombre": "Banoffee pie",
+        "pais": "Reino Unido",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["galletas digestive", "mantequilla", "plátanos", "dulce de leche", "nata para montar", "chocolate rallado"],
+        "pasos": [
+            "Triturar las galletas digestive y mezclar con mantequilla derretida para formar la base.",
+            "Presionar la mezcla de galletas en el fondo de un molde para tarta.",
+            "Cortar los plátanos en rodajas y colocarlos sobre la base de galletas.",
+            "Extender una capa generosa de dulce de leche sobre los plátanos.",
+            "Montar la nata y cubrir la tarta con ella.",
+            "Decorar con chocolate rallado antes de servir."
+        ],
+        "imagen": "imagenes/banoffee.jpg"
+
+    },
+    { 
+        
+        "id": 30,
+        "nombre": "Crepes dulces",
+        "pais": "Francia",
+        "tiempo": "15 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["harina", "huevo", "leche", "mantequilla", "azúcar", "vainilla", "frutas", "nutella"],
+        "pasos": [
+            "Mezclar la harina, los huevos, la leche, la mantequilla derretida, el azúcar y la vainilla hasta obtener una masa suave.",
+            "Calentar una sartén antiadherente y verter un poco de masa, extendiéndola para formar una capa fina.",
+            "Cocinar durante 1-2 minutos por cada lado hasta que estén doradas.",
+            "Rellenar las crepes con frutas frescas y nutella u otro relleno al gusto.",
+            "Doblar o enrollar las crepes y servir calientes."
+        ],
+        "imagen": "imagenes/crepes.jpg"
+
+    },
+      { 
+        
+        "id": 31,
+        "nombre": "Galletas de jengibre",
+        "pais": "Alemania/Reino Unido",
+        "tiempo": "25 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["harina", "mantequilla", "azúcar moreno", "miel", "jengibre en polvo", "canela", "clavo de olor", "bicarbonato de sodio"],
+        "pasos": [
+            "Precalentar el horno a 180°C.",
+            "Mezclar la mantequilla, el azúcar moreno y la miel hasta obtener una mezcla cremosa.",
+            "Añadir los ingredientes secos: harina, jengibre, canela, clavo de olor y bicarbonato de sodio, y mezclar bien.",
+            "Formar una masa homogénea y refrigerarla durante 30 minutos.",
+            "Estirar la masa y cortar las galletas con moldes de formas variadas.",
+            "Hornear durante 10-12 minutos hasta que estén doradas en los bordes.",
+            "Dejar enfriar antes de decorar si se desea."
+        ],
+        "imagen": "imagenes/gingerbread.jpg"
+
+    },
+      { 
+        
+        "id": 32,
+        "nombre": "Flan casero",
+        "pais": "España/ Latinoamérica",
+        "tiempo": "40 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["leche", "huevo", "azúcar", "vainilla", "caramelo líquido"],
+        "pasos": [
+            "Precalentar el horno a 180°C.",
+            "Preparar el caramelo líquido y verterlo en el fondo de un molde para flan.",
+            "Batir los huevos con el azúcar hasta obtener una mezcla homogénea.",
+            "Añadir la leche y la vainilla, mezclando bien.",
+            "Verter la mezcla en el molde sobre el caramelo.",
+            "Colocar el molde en una bandeja con agua caliente (baño maría) y hornear durante 35-40 minutos.",
+            "Dejar enfriar y luego refrigerar antes de desmoldar y servir."
+        ],
+        "imagen": "imagenes/flan.jpg"
+
+    },
+      { 
+        
+        "id": 33,
+        "nombre": "Tarta de manzana",
+        "pais": "Reino Unido/Estados Unidos",
+        "tiempo": "50 minutos",
+        "dificultad": "Media",
+        "ingredientes": ["masa quebrada", "manzanas", "azúcar", "canela", "mantequilla", "huevo"],
+        "pasos": [
+            "Precalentar el horno a 180°C.",
+            "Extender la masa quebrada en un molde para tarta y pinchar el fondo con un tenedor.",
+            "Pelar y cortar las manzanas en rodajas finas.",
+            "Mezclar las manzanas con azúcar y canela.",
+            "Colocar las manzanas sobre la masa en el molde, distribuyendo uniformemente.",
+            "Añadir pequeños trozos de mantequilla por encima de las manzanas.",
+            "Batir un huevo y pincelar los bordes de la masa.",
+            "Hornear durante 40-45 minutos hasta que la masa esté dorada y las manzanas tiernas.",
+            "Dejar enfriar antes de servir."
+        ],
+        "imagen": "imagenes/apple-pie.jpg"
+
+    },
+      { 
+        
+        "id": 34,
+        "nombre": "Arroz con leche",
+        "pais": "España/Latinoamérica",
+        "tiempo": "35 minutos",
+        "dificultad": "Fácil",
+        "ingredientes": ["arroz", "leche", "azúcar", "canela", "piel de limón"],
+        "pasos": [
+            "Lavar el arroz bajo agua fría hasta que el agua salga clara.",
+            "En una olla, calentar la leche con la piel de limón y la canela hasta que hierva.",
+            "Añadir el arroz y cocinar a fuego lento, removiendo ocasionalmente para evitar que se pegue.",
+            "Cuando el arroz esté casi cocido, añadir el azúcar y continuar cocinando hasta que el arroz esté tierno y la mezcla haya espesado.",
+            "Retirar la piel de limón y servir el arroz con leche caliente o frío, espolvoreado con canela en polvo."
+        ],
+        "imagen": "imagenes/arroz-leche.jpg"
+
+    }
+
+
+
+
+
+
+
+
+
+
+]
