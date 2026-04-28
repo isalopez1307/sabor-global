@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | Sabor Global</title>
+
+  <link rel="icon" href="../assets/favicon/favicon.ico">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+
+  <script src="../assets/js/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/registro.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-izquierda">
+    <a href="index.html" class="logo">
+      <img src="../assets/img/logo-sabor-global.png" alt="Logo" class="logo-img">
+      <span class="logo-text">Sabor Global</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#buscador">Explora recetas</a></li>
+      <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-acciones">
+    <a href="login.html" class="btn-header btn-header-primario">Iniciar sesión</a>
+  </div>
+</header>
+
+<main class="seccion seccion-login">
+  <div class="form-container">
+
+    <h2>Crear cuenta</h2>
+
+    <form id="registro-form">
+      <div class="form-item">
+        <label for="nombre-registro">Nombre</label>
+        <input type="text" id="nombre-registro" placeholder="Tu nombre" required>
+      </div>
+
+      <div class="form-item">
+        <label for="correo-registro">Correo electrónico</label>
+        <input type="email" id="correo-registro" placeholder="tu@email.com" required>
+      </div>
+
+      <div class="form-item">
+        <label for="password-registro">Contraseña</label>
+        <input type="password" id="password-registro" placeholder="Crea una contraseña" required>
+      </div>
+
+      <button type="submit" class="btn-primario">Registrarme</button>
+
+      <div class="auth-extra">
+        <p>
+          ¿Ya tienes cuenta?
+          <a href="login.html">Inicia sesión</a>
+        </p>
+      </div>
+
+      <p id="registro-estado" class="mensaje-estado"></p>
+    </form>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <p>2025 · Sabor Global · Proyecto web interactivo</p>
+</footer>
+
+</body>
+</html>

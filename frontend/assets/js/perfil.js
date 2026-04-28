@@ -1,11 +1,46 @@
 const API_FAVORITOS = "http://127.0.0.1:8000/api/v1/favoritos";
 
-document.addEventListener("DOMContentLoaded", () => {
+$(function () {
+  const token =
+    localStorage.getItem("token") ||
+    localStorage.getItem("tokenSaborGlobal");
+
+  const usuario =
+    JSON.parse(localStorage.getItem("usuarioSaborGlobal")) ||
+    JSON.parse(localStorage.getItem("usuario")) ||
+    JSON.parse(localStorage.getItem("user"));
+
+  if (!token || !usuario) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const nombre = usuario.nombre || "Usuario";
+  const email = usuario.email || usuario.correo || "Sin email";
+  const inicial = nombre.charAt(0).toUpperCase();
+
+  $("#perfil-avatar").text(inicial);
+  $("#perfil-nombre").text(nombre);
+  $("#perfil-email").text(email);
+
+  $("#cerrar-sesion-btn").on("click", function () {
+    localStorage.removeItem("token");
+    localStorage.removeItem("tokenSaborGlobal");
+    localStorage.removeItem("usuario");
+    localStorage.removeItem("usuarioSaborGlobal");
+    localStorage.removeItem("user");
+
+    window.location.href = "login.html";
+  });
+
   cargarFavoritos();
 });
 
 async function cargarFavoritos() {
-  const token = localStorage.getItem("token");
+  const token =
+    localStorage.getItem("token") ||
+    localStorage.getItem("tokenSaborGlobal");
+
   const estado = document.getElementById("favoritos-estado");
   const lista = document.getElementById("lista-favoritos");
 
@@ -18,7 +53,7 @@ async function cargarFavoritos() {
   try {
     const response = await fetch(API_FAVORITOS, {
       headers: {
-        "Authorization": `Bearer ${token}`
+        Authorization: `Bearer ${token}`
       }
     });
 
@@ -31,7 +66,7 @@ async function cargarFavoritos() {
 
   } catch (error) {
     console.error(error);
-    estado.textContent = "No se pudieron cargar tus favoritos.";
+    estado.textContent = "Todavía no tienes recetas favoritas.";
   }
 }
 
@@ -41,7 +76,7 @@ function mostrarFavoritos(favoritos) {
 
   lista.innerHTML = "";
 
-  if (!favoritos.length) {
+  if (!favoritos || favoritos.length === 0) {
     estado.textContent = "Todavía no tienes recetas favoritas.";
     return;
   }
@@ -50,15 +85,15 @@ function mostrarFavoritos(favoritos) {
 
   favoritos.forEach((fav) => {
     const li = document.createElement("li");
-    li.classList.add("receta-card");
+    li.classList.add("tarjeta-receta");
 
     li.innerHTML = `
-      <div class="receta-info">
+      <div class="contenido-receta">
         <h3>${fav.nombre}</h3>
         <p>${fav.descripcion || "Sin descripción disponible."}</p>
         <p><strong>Dificultad:</strong> ${fav.dificultad || "No indicada"}</p>
 
-        <a href="receta.html?id=${fav.id_receta}" class="btn-receta">
+        <a href="receta.html?id=${fav.id_receta}" class="btn-secundario">
           Ver receta
         </a>
 
@@ -77,20 +112,21 @@ function mostrarFavoritos(favoritos) {
 function activarEliminarFavoritos() {
   document.querySelectorAll(".btn-eliminar-favorito").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const idReceta = btn.dataset.id;
-      await eliminarFavorito(idReceta);
+      await eliminarFavorito(btn.dataset.id);
     });
   });
 }
 
 async function eliminarFavorito(idReceta) {
-  const token = localStorage.getItem("token");
+  const token =
+    localStorage.getItem("token") ||
+    localStorage.getItem("tokenSaborGlobal");
 
   try {
     const response = await fetch(`${API_FAVORITOS}/${idReceta}`, {
       method: "DELETE",
       headers: {
-        "Authorization": `Bearer ${token}`
+        Authorization: `Bearer ${token}`
       }
     });
 

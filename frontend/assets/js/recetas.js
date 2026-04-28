@@ -77,30 +77,28 @@ function mostrarRecetas(recetas) {
 
   recetas.forEach((receta) => {
     const li = document.createElement("li");
-    li.classList.add("receta-card");
+    li.classList.add("tarjeta-receta");
 
     const nombre = receta.nombre || "Receta sin nombre";
     const pais = receta.pais || "Internacional";
-    const tiempo = receta.tiempo || `${receta.tiempo_preparacion || "?"} minutos`;
     const dificultad = receta.dificultad || "No indicada";
-    const descripcion = receta.descripcion || "Receta internacional de Sabor Global.";
     const imagen = obtenerImagen(receta);
 
     li.innerHTML = `
-      <img src="${imagen}" alt="${nombre}" class="receta-img">
+      <div class="img-container">
+        <img src="${imagen}" alt="${nombre}">
+      </div>
 
-      <div class="receta-info">
+      <div class="contenido-receta">
         <h3>${nombre}</h3>
-        <p class="receta-pais">${pais}</p>
-        <p>${descripcion}</p>
 
-        <div class="receta-meta">
-          <span><strong>Tiempo:</strong> ${tiempo}</span>
-          <span><strong>Dificultad:</strong> ${dificultad}</span>
+        <div class="receta-info-pro">
+          <span>🌍 ${pais}</span>
+          <span>🔥 ${dificultad}</span>
         </div>
 
-        <a href="receta.html?id=${receta.id}" class="btn-receta">
-          Ver receta
+        <a href="receta.html?id=${receta.id}" class="btn-ver">
+          👨‍🍳 Ver receta
         </a>
       </div>
     `;
