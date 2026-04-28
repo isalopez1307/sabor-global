@@ -29,14 +29,29 @@ async function cargarDetalleReceta(id) {
   }
 }
 
+function obtenerImagenDetalle(receta) {
+  if (receta.imagen) {
+    return receta.imagen.replace("imagenes/", "../assets/img/");
+  }
+
+  return "../assets/img/hero-mundo.jpg";
+}
+
 function mostrarReceta(receta) {
+  const imagen = obtenerImagenDetalle(receta);
+
   const html = `
     <h1>${receta.nombre}</h1>
 
+    <p><strong>País:</strong> ${receta.pais || "Internacional"}</p>
+    <p><strong>Categoría:</strong> ${receta.categoria || "Sin categoría"}</p>
     <p><strong>Tiempo:</strong> ${receta.tiempo_preparacion} min</p>
     <p><strong>Dificultad:</strong> ${receta.dificultad}</p>
 
-    <img src="../assets/img/hero-mundo.jpg" class="receta-detalle-imagen">
+    <img src="${imagen}" class="receta-detalle-imagen" alt="${receta.nombre}">
+
+    <h3>Descripción</h3>
+    <p>${receta.descripcion}</p>
 
     <h3>Ingredientes</h3>
     <p>${receta.ingredientes}</p>
@@ -52,13 +67,12 @@ function mostrarReceta(receta) {
   $("#receta-detalle").html(html);
 }
 
-/* 🔥 FAVORITOS (AQUÍ VA, SOLO EN JS) */
 $(document).on("click", "#btn-favorito", async function () {
   const idReceta = $(this).data("id");
   const token = localStorage.getItem("token");
 
   if (!token) {
-    alert("Debes iniciar sesión");
+    alert("Debes iniciar sesión para guardar favoritos.");
     window.location.href = "login.html";
     return;
   }
@@ -72,12 +86,13 @@ $(document).on("click", "#btn-favorito", async function () {
     });
 
     if (!response.ok) {
-      throw new Error();
+      throw new Error("No se pudo guardar favorito");
     }
 
-    alert("Añadido a favoritos");
+    alert("Receta añadida a favoritos");
 
   } catch (error) {
-    alert("Error o ya está en favoritos");
+    console.error(error);
+    alert("Error al añadir a favoritos.");
   }
 });

@@ -7,38 +7,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputIngrediente = document.getElementById("ingrediente");
   const limpiarBtn = document.getElementById("limpiar-btn");
 
+  activarFAQ();
   cargarRecetas();
 
-  formBusqueda.addEventListener("submit", (e) => {
-    e.preventDefault();
+  if (formBusqueda) {
+    formBusqueda.addEventListener("submit", (e) => {
+      e.preventDefault();
 
-    const ingrediente = inputIngrediente.value.trim().toLowerCase();
+      const ingrediente = inputIngrediente.value.trim().toLowerCase();
 
-    if (!ingrediente) {
-      mostrarRecetas(recetasGlobales);
-      actualizarMensaje("Escribe un ingrediente para filtrar recetas.");
-      return;
-    }
+      if (!ingrediente) {
+        mostrarRecetas(recetasGlobales);
+        actualizarMensaje("Escribe un ingrediente para filtrar recetas.");
+        return;
+      }
 
-    const recetasFiltradas = recetasGlobales.filter((receta) => {
-      const ingredientes = normalizarIngredientes(receta.ingredientes);
-      return ingredientes.toLowerCase().includes(ingrediente);
+      const recetasFiltradas = recetasGlobales.filter((receta) => {
+        const ingredientes = normalizarIngredientes(receta.ingredientes);
+        return ingredientes.toLowerCase().includes(ingrediente);
+      });
+
+      mostrarRecetas(recetasFiltradas);
+
+      if (recetasFiltradas.length === 0) {
+        actualizarMensaje("No se encontraron recetas con ese ingrediente.");
+      } else {
+        actualizarMensaje(`Se encontraron ${recetasFiltradas.length} receta(s).`);
+      }
     });
+  }
 
-    mostrarRecetas(recetasFiltradas);
-
-    if (recetasFiltradas.length === 0) {
-      actualizarMensaje("No se encontraron recetas con ese ingrediente.");
-    } else {
-      actualizarMensaje(`Se encontraron ${recetasFiltradas.length} receta(s).`);
-    }
-  });
-
-  limpiarBtn.addEventListener("click", () => {
-    inputIngrediente.value = "";
-    mostrarRecetas(recetasGlobales);
-    actualizarMensaje("Mostrando todas las recetas.");
-  });
+  if (limpiarBtn) {
+    limpiarBtn.addEventListener("click", () => {
+      inputIngrediente.value = "";
+      mostrarRecetas(recetasGlobales);
+      actualizarMensaje("Mostrando todas las recetas.");
+    });
+  }
 });
 
 async function cargarRecetas() {
@@ -55,9 +60,7 @@ async function cargarRecetas() {
 
     mostrarRecetas(recetasGlobales);
     actualizarMensaje(`Se cargaron ${recetasGlobales.length} receta(s).`);
-
     cargarMapa(recetasGlobales);
-    activarFAQ();
 
   } catch (error) {
     console.error("Error:", error);
@@ -68,10 +71,7 @@ async function cargarRecetas() {
 function mostrarRecetas(recetas) {
   const lista = document.getElementById("lista-recetas");
 
-  if (!lista) {
-    console.error("No existe el elemento #lista-recetas");
-    return;
-  }
+  if (!lista) return;
 
   lista.innerHTML = "";
 
@@ -80,7 +80,7 @@ function mostrarRecetas(recetas) {
     li.classList.add("receta-card");
 
     const nombre = receta.nombre || "Receta sin nombre";
-    const pais = receta.pais || receta.categoria || "Internacional";
+    const pais = receta.pais || "Internacional";
     const tiempo = receta.tiempo || `${receta.tiempo_preparacion || "?"} minutos`;
     const dificultad = receta.dificultad || "No indicada";
     const descripcion = receta.descripcion || "Receta internacional de Sabor Global.";
@@ -110,14 +110,8 @@ function mostrarRecetas(recetas) {
 }
 
 function normalizarIngredientes(ingredientes) {
-  if (Array.isArray(ingredientes)) {
-    return ingredientes.join(", ");
-  }
-
-  if (typeof ingredientes === "string") {
-    return ingredientes;
-  }
-
+  if (Array.isArray(ingredientes)) return ingredientes.join(", ");
+  if (typeof ingredientes === "string") return ingredientes;
   return "";
 }
 
@@ -126,39 +120,7 @@ function obtenerImagen(receta) {
     return receta.imagen.replace("imagenes/", "../assets/img/");
   }
 
-  const mapa = {
-    "Pad Thai": "pad-thai.jpg",
-    "Pad Thai de gambas": "pad-thai.jpg",
-    "Shakshuka": "shakshuka.jpg",
-    "Tacos al pastor": "tacos-al-pastor.jpg",
-    "Curry de garbanzos": "curry-garbanzos.jpg",
-    "Pasta al pomodoro": "pasta-pomodoro.jpg",
-    "Tortilla de patatas": "tortilla-patatas.jpg",
-    "Ramen de pollo": "ramen-pollo.jpg",
-    "Ceviche peruano": "ceviche.jpg",
-    "Falafel": "falafel.jpg",
-    "Hamburguesa clásica": "hamburguesa.jpg",
-    "Sushi maki": "sushi.jpg",
-    "Paella de marisco": "paella.jpg",
-    "Kebab turco": "kebab.jpg",
-    "Arepas venezolanas": "arepas.jpg",
-    "Risotto de setas": "risotto.jpg",
-    "Bibimbap": "bibimbap.jpg",
-    "Sopa pho": "pho.jpg",
-    "Chili con carne": "chili.jpg",
-    "Goulash húngaro": "goulash.jpg",
-    "Baklava": "baklava.jpg",
-    "Tiramisú": "tiramisu.jpg",
-    "Créme brûlée": "creme-brulee.jpg",
-    "Cheesecake de Nueva York": "cheesecake.jpg",
-    "Mochi dulce": "mochi.jpg",
-    "Churros con chocolate": "churros.jpg",
-    "Pastel tres leches": "tres-leches.jpg",
-    "Brownie de chocolate": "brownie.jpg"
-  };
-
-  const archivo = mapa[receta.nombre] || "hero-mundo.jpg";
-  return `../assets/img/${archivo}`;
+  return "../assets/img/hero-mundo.jpg";
 }
 
 function actualizarMensaje(texto) {
@@ -174,11 +136,19 @@ function activarFAQ() {
 
   preguntas.forEach((pregunta) => {
     pregunta.addEventListener("click", () => {
-      const respuesta = pregunta.nextElementSibling;
+      const item = pregunta.closest(".faq-item");
+      const respuesta = item.querySelector(".faq-respuesta");
 
-      if (respuesta) {
-        respuesta.classList.toggle("activa");
-      }
+      document.querySelectorAll(".faq-item").forEach((otroItem) => {
+        if (otroItem !== item) {
+          otroItem.classList.remove("abierto");
+          const otraRespuesta = otroItem.querySelector(".faq-respuesta");
+          if (otraRespuesta) otraRespuesta.classList.remove("activa");
+        }
+      });
+
+      item.classList.toggle("abierto");
+      respuesta.classList.toggle("activa");
     });
   });
 }
@@ -186,13 +156,9 @@ function activarFAQ() {
 function cargarMapa(recetas) {
   const mapContainer = document.getElementById("map");
 
-  if (!mapContainer || typeof L === "undefined") {
-    return;
-  }
+  if (!mapContainer || typeof L === "undefined") return;
 
-  if (mapContainer.dataset.loaded === "true") {
-    return;
-  }
+  if (mapContainer.dataset.loaded === "true") return;
 
   mapContainer.dataset.loaded = "true";
 
@@ -221,7 +187,12 @@ function cargarMapa(recetas) {
     "Hungría": [47.16, 19.50],
     "Francia": [46.22, 2.21],
     "Turquía/Grecia": [39.00, 26.00],
-    "México/Estados Unidos": [29.00, -100.00]
+    "México/Estados Unidos": [29.00, -100.00],
+    "Reino Unido": [55.37, -3.43],
+    "Australia/Nueva Zelanda": [-30.00, 145.00],
+    "Alemania/Reino Unido": [51.00, 5.00],
+    "España/Latinoamérica": [20.00, -30.00],
+    "España/ Latinoamérica": [20.00, -30.00]
   };
 
   recetas.forEach((receta) => {

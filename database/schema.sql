@@ -23,8 +23,10 @@ CREATE TABLE IF NOT EXISTS categorias (
 
 CREATE TABLE IF NOT EXISTS recetas (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    nombre VARCHAR(150) NOT NULL,
+    nombre VARCHAR(150) NOT NULL UNIQUE,
     descripcion TEXT NOT NULL,
+    pais VARCHAR(100),
+    imagen VARCHAR(255),
     tiempo_preparacion INT NOT NULL,
     disponibilidad BOOLEAN DEFAULT TRUE,
     dificultad VARCHAR(50) NOT NULL,
