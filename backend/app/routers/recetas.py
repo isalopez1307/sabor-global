@@ -1,12 +1,22 @@
-from fastapi import APIRouter, HTTPException, Depends, Query
+from fastapi import APIRouter, HTTPException, Depends, Query, File, UploadFile, Form
 from typing import Annotated, Optional
 from app.db import execute_query
 from app.utils.security import get_current_user
-from app.schemas.receta import RecetaCreate, RecetaUpdate
+
+import shutil
+from pathlib import Path
+import uuid
 
 router = APIRouter(prefix="/api/v1/recetas", tags=["recetas"])
 
+# 📁 Ruta REAL a la carpeta frontend/assets/img
+BASE_DIR = Path(__file__).resolve().parents[3]
+UPLOAD_DIR = BASE_DIR / "frontend" / "assets" / "img"
 
+
+# =========================
+# 🔍 GET TODAS LAS RECETAS
+# =========================
 @router.get("")
 def get_recetas(
     categoria: Optional[int] = Query(None),
@@ -60,6 +70,9 @@ def get_recetas(
     return execute_query(query, params, fetchall=True)
 
 
+# =========================
+# 🔍 GET UNA RECETA
+# =========================
 @router.get("/{id}")
 def get_receta(id: int):
     receta = execute_query("""
@@ -90,15 +103,42 @@ def get_receta(id: int):
     return receta
 
 
+# =========================
+# ➕ CREAR RECETA (CON IMAGEN)
+# =========================
 @router.post("")
-def create_receta(
-    receta: RecetaCreate,
-    user: Annotated[dict, Depends(get_current_user)]
+async def create_receta(
+    user: dict = Depends(get_current_user),
+    nombre: str = Form(...),
+    descripcion: str = Form(...),
+    pais: str = Form(...),
+    tiempo_preparacion: int = Form(...),
+    dificultad: str = Form(...),
+    id_categoria: int = Form(...),
+    ingredientes: str = Form(...),
+    pasos: str = Form(...),
+    imagen: UploadFile = File(None)
 ):
+    ruta_imagen = None
+
+    if imagen and imagen.filename:
+        UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+        extension = Path(imagen.filename).suffix
+        nombre_archivo = f"{uuid.uuid4().hex}{extension}"
+
+        ruta_fisica = UPLOAD_DIR / nombre_archivo
+        ruta_imagen = f"imagenes/{nombre_archivo}"
+
+        with open(ruta_fisica, "wb") as buffer:
+            shutil.copyfileobj(imagen.file, buffer)
+
     return execute_query("""
         INSERT INTO recetas (
             nombre,
             descripcion,
+            pais,
+            imagen,
             tiempo_preparacion,
             disponibilidad,
             dificultad,
@@ -110,8 +150,10 @@ def create_receta(
         VALUES (
             %(nombre)s,
             %(descripcion)s,
+            %(pais)s,
+            %(imagen)s,
             %(tiempo_preparacion)s,
-            %(disponibilidad)s,
+            TRUE,
             %(dificultad)s,
             %(id_categoria)s,
             %(ingredientes)s,
@@ -120,24 +162,33 @@ def create_receta(
         )
         RETURNING *
     """, {
-        **receta.model_dump(),
+        "nombre": nombre,
+        "descripcion": descripcion,
+        "pais": pais,
+        "imagen": ruta_imagen,
+        "tiempo_preparacion": tiempo_preparacion,
+        "dificultad": dificultad,
+        "id_categoria": id_categoria,
+        "ingredientes": ingredientes,
+        "pasos": pasos,
         "creado_por": user["id"]
     }, fetchone=True, commit=True)
 
 
+# =========================
+# ✏️ ACTUALIZAR RECETA
+# =========================
 @router.put("/{id}")
 def update_receta(
     id: int,
-    receta: RecetaUpdate,
+    receta: dict,
     user: Annotated[dict, Depends(get_current_user)]
 ):
-    data = receta.model_dump(exclude_unset=True)
-
-    if not data:
+    if not receta:
         raise HTTPException(status_code=400, detail="No hay datos para actualizar")
 
-    campos = ", ".join([f"{key} = %({key})s" for key in data.keys()])
-    data["id"] = id
+    campos = ", ".join([f"{key} = %({key})s" for key in receta.keys()])
+    receta["id"] = id
 
     updated = execute_query(
         f"""
@@ -146,7 +197,7 @@ def update_receta(
         WHERE id = %(id)s
         RETURNING *
         """,
-        data,
+        receta,
         fetchone=True,
         commit=True
     )
@@ -157,6 +208,9 @@ def update_receta(
     return updated
 
 
+# =========================
+# ❌ ELIMINAR RECETA
+# =========================
 @router.delete("/{id}")
 def delete_receta(
     id: int,

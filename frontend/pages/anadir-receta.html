@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Añadir receta | Sabor Global</title>
+
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+
+  <script src="../assets/js/jquery-3.7.1.min.js"></script>
+  <script src="../assets/js/auth.js" defer></script>
+  <script src="../assets/js/anadir-receta.js" defer></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-izquierda">
+    <a href="index.html" class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Logo" class="logo-img">
+      <span class="logo-text">Sabor Global</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#buscador">Explora recetas</a></li>
+      <li><a href="anadir-receta.html">Añadir receta</a></li>
+      <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+    </ul>
+  </nav>
+
+  <div class="header-acciones">
+    <a href="perfil.html" class="btn-header btn-header-secundario">Mi perfil</a>
+    <a href="login.html" class="btn-header btn-header-primario" id="header-login-link">Iniciar sesión</a>
+  </div>
+</header>
+
+<main class="seccion seccion-anadir-receta">
+  <section class="form-container form-receta-container">
+    <h2>Añadir nueva receta</h2>
+    <p class="texto-ayuda">Completa el formulario para guardar una receta nueva en la base de datos.</p>
+
+    <div id="aviso-login" class="mensaje-estado"></div>
+
+    <form id="form-anadir-receta" class="form-receta">
+      <div class="form-grid">
+        <div class="form-item">
+          <label for="nombre">Nombre de la receta</label>
+          <input type="text" id="nombre" placeholder="Ejemplo: Empanadas argentinas" required>
+        </div>
+
+        <div class="form-item">
+          <label for="pais">País</label>
+          <input type="text" id="pais" placeholder="Ejemplo: Argentina" required>
+        </div>
+
+        <div class="form-item">
+          <label for="tiempo_preparacion">Tiempo de preparación</label>
+          <input type="number" id="tiempo_preparacion" placeholder="Ejemplo: 45" min="1" required>
+        </div>
+
+        <div class="form-item">
+          <label for="dificultad">Dificultad</label>
+          <select id="dificultad" required>
+            <option value="">Selecciona una dificultad</option>
+            <option value="Fácil">Fácil</option>
+            <option value="Media">Media</option>
+            <option value="Difícil">Difícil</option>
+          </select>
+        </div>
+
+        <div class="form-item">
+          <label for="id_categoria">Categoría</label>
+          <select id="id_categoria" required>
+            <option value="">Cargando categorías...</option>
+          </select>
+        </div>
+
+        <div class="form-item">
+          <label for="imagen">Imagen</label>
+          <input type="file" id="imagen" accept="image/*">
+        </div>
+      </div>
+
+      <div class="form-item">
+        <label for="descripcion">Descripción</label>
+        <textarea id="descripcion" placeholder="Describe brevemente la receta" required></textarea>
+      </div>
+
+      <div class="form-item">
+        <label for="ingredientes">Ingredientes</label>
+        <textarea id="ingredientes" placeholder="Ejemplo: harina, carne, cebolla, huevo..." required></textarea>
+      </div>
+
+      <div class="form-item">
+        <label for="pasos">Pasos</label>
+        <textarea id="pasos" placeholder="Escribe los pasos de preparación" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primario">Guardar receta</button>
+      <p id="mensaje-receta" class="mensaje-estado"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>2025 · Sabor Global · Proyecto web interactivo</p>
+</footer>
+
+</body>
+</html>

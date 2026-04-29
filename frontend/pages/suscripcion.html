@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suscripción | Sabor Global</title>
+  <link rel="stylesheet" href="../assets/css/estilos.css" />
+</head>
+<body>
+
+  <main class="pagina-suscripcion">
+    <section class="seccion-suscripcion">
+      <h1>Suscríbete para recibir nuevas recetas</h1>
+
+      <p>
+        Déjanos tu correo y te avisaremos cuando publiquemos recetas nuevas del mundo.
+      </p>
+
+      <form id="form-suscripcion" class="form-suscripcion">
+        <label for="email-suscripcion">Correo electrónico:</label>
+
+        <div class="suscripcion-fila">
+          <input
+            type="email"
+            id="email-suscripcion"
+            placeholder="Introduce tu correo"
+            required
+          />
+
+          <button type="submit">Suscribirme</button>
+        </div>
+
+        <div id="mensaje-suscripcion" class="mensaje-suscripcion"></div>
+      </form>
+
+      <!-- BOTÓN VOLVER -->
+      <a href="index.html" class="btn-volver">
+        ← Volver a la página principal
+      </a>
+
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("form-suscripcion");
+      const inputEmail = document.getElementById("email-suscripcion");
+      const mensaje = document.getElementById("mensaje-suscripcion");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const email = inputEmail.value.trim();
+
+        if (email === "") {
+          mensaje.className = "mensaje-suscripcion error";
+          mensaje.innerHTML = "Por favor, introduce un correo electrónico.";
+          return;
+        }
+
+        mensaje.className = "mensaje-suscripcion exito";
+        mensaje.innerHTML = `
+          <strong>¡Gracias por suscribirte!</strong>
+          <span>Recibirás nuestras últimas novedades en tu correo.</span>
+        `;
+
+        inputEmail.value = "";
+      });
+    });
+  </script>
+
+</body>
+</html>
